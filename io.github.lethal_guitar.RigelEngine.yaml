@@ -8,11 +8,14 @@ rename-desktop-file: rigelengine.desktop
 rename-icon: rigelengine
 
 finish-args:
-  - --device=all # to access game controllers
   - --share=ipc
   - --socket=wayland
   - --socket=fallback-x11
   - --socket=pulseaudio
+  - --device=dri
+  # to access game controllers
+  - --device=input
+  - --device-if=all:!has-input-device
 
 modules:
   - shared-modules/SDL2/SDL2_mixer.json
